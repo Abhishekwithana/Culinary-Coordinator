@@ -1,0 +1,21 @@
+server: 
+  port: 8081
+
+spring:
+  application:
+    name: userprofile-service
+
+  datasource:
+    url: jdbc:mysql://mysql:3306/userdb
+    username: root
+    password: admin01
+
+  jpa: 
+    hibernate: 
+      ddl-auto: update
+    show-sql: true
+
+eureka:
+  client: 
+    service-url:
+      defaultZone: http://eureka-server:8761/eureka/
