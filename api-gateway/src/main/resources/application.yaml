@@ -4,40 +4,51 @@ server:
 spring:
   application:
     name: api-gateway
-  
+
   cloud:
     gateway:
+      globalcors:
+        corsConfigurations:
+          '[/**]':
+            allowedOrigins:
+              - "http://localhost:5173"
+            allowedMethods:
+              - GET
+              - POST
+              - PUT
+              - DELETE
+              - OPTIONS
+            allowedHeaders: "*"
+            allowCredentials: true
+
       routes:
-        - id: userprofile-service
-          uri: http://userprofile-service:8081
+
+        - id: user-service
+          uri: lb://USERPROFILE-SERVICE
           predicates:
             - Path=/users/**
 
         - id: auth-service
-          uri: http://auth-service:8082
+          uri: lb://AUTH-SERVICE
           predicates:
             - Path=/auth/**
 
         - id: item-service
-          uri: http://item-service:8083
+          uri: lb://ITEM-SERVICE
           predicates:
             - Path=/items/**
 
         - id: favourite-service
-          uri: http://favourite-service:8084
+          uri: lb://FAVOURITE-SERVICE
           predicates:
             - Path=/favourites/**
-    
-      globalcors: 
-        corsConfigurations:
-            '[/**]':
-              allowedOrigins: "*"
-              allowedMethods: "*"
-              allowedHeaders: "*"
-
 eureka:
   client:
     service-url:
       defaultZone: http://eureka-server:8761/eureka/
+    register-with-eureka: true
+    fetch-registry: true
 
-
+logging:
+  level:
+    org.springframework.cloud.gateway: DEBUG

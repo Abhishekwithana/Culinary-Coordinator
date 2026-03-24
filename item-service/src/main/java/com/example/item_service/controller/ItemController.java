@@ -17,7 +17,6 @@ import com.example.item_service.service.ItemService;
 
 @RestController
 @RequestMapping("/items")
-@CrossOrigin(origins = "*")
 public class ItemController {
     
     @Autowired

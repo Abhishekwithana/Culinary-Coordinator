@@ -1,8 +1,11 @@
-import axios from "./axios";
+import API from "./base";
 
+export const getItems = (page = 0, size = 10, search = "") => {
+  let url = `/items?page=${page}&size=${size}`;
 
-export const getItems = (page = 0, size = 10) =>
-  axios.get(`/items?page=${page}&size=${size}`);
+  if (search) {
+    url += `&itemname=${encodeURIComponent(search)}`;
+  }
 
-export const searchItems = (key, value, page = 0, size = 10) =>
-  axios.get(`/items?${key}=${value}&page=${page}&size=${size}`);
+  return API.get(url);
+};

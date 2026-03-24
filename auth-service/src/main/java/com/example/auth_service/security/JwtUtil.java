@@ -9,8 +9,9 @@ import io.jsonwebtoken.security.Keys;
 
 @Component
 public class JwtUtil {
-    
-    private final SecretKey KEY = Keys.secretKeyFor(SignatureAlgorithm.HS256);
+    private static final String SECRET = "mysecretkeymysecretkeymysecretkey123";
+
+    private final SecretKey KEY = Keys.hmacShaKeyFor(SECRET.getBytes());
 
     public String generateToken(String email) {
 

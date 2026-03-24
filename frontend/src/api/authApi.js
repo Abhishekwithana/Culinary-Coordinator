@@ -1,4 +1,4 @@
-import axios from "./axios";
+import API from "./base";
 
-export const login = (data) => axios.post("/auth/login", data);
-export const register = (data) => axios.post("/auth/register", data);
+export const login = (data) => API.post("/auth/login", data);
+export const register = (data) => API.post("/users/register", data);
