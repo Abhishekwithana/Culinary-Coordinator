@@ -3,17 +3,14 @@ package com.example.favourite_service.controller;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.CrossOrigin;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import com.example.favourite_service.entity.Favourite;
 import com.example.favourite_service.repository.FavouriteRepository;
 
 @RestController
 @RequestMapping("/favourites")
-@CrossOrigin(origins = "*")
+@CrossOrigin(origins = "*") // important for frontend
 public class FavouriteController {
 
     @Autowired
@@ -22,5 +19,12 @@ public class FavouriteController {
     @GetMapping
     public List<Favourite> getAll() {
         return repository.findAll();
+    }
+
+
+    @DeleteMapping("/{id}")
+    public String removeFavourite(@PathVariable String id) {
+        repository.deleteById(id);
+        return "Removed from favourites";
     }
 }
