@@ -10,7 +10,7 @@ import com.example.favourite_service.repository.FavouriteRepository;
 
 @RestController
 @RequestMapping("/favourites")
-@CrossOrigin(origins = "*") // important for frontend
+@CrossOrigin(origins = "*") 
 public class FavouriteController {
 
     @Autowired

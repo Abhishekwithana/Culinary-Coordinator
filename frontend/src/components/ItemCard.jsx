@@ -97,7 +97,7 @@ const ItemCard = ({ item, showIngredients = false, favorites, toggleFavorite }) 
                 ))}
             </ul>
 
-            {/* 🔥 TOGGLE BUTTON */}
+  
             {item.ingredients?.split(",").length > 6 && (
               <button
                 onClick={() => setExpanded(!expanded)}
